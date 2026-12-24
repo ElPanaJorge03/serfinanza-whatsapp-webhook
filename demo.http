@@ -1,0 +1,118 @@
+@baseUrl = http://localhost:5000
+@phone = 573001234567
+
+### 0. Health check
+GET {{baseUrl}}/health
+
+### 1. Validación 400 (falta messageId)
+POST {{baseUrl}}/api/webhook/whatsapp
+Content-Type: application/json
+
+{
+  "from": "{{phone}}",
+  "name": "Emily",
+  "type": "text",
+  "text": "hola"
+}
+
+### 2. INICIO -> MENU (saludo con name y menú)
+POST {{baseUrl}}/api/webhook/whatsapp
+Content-Type: application/json
+
+{
+  "from": "{{phone}}",
+  "messageId": "msg-0001",
+  "name": "Emily",
+  "type": "text",
+  "text": "hola"
+}
+
+### 3. Mensaje duplicado (mismo messageId -> 200 duplicate)
+POST {{baseUrl}}/api/webhook/whatsapp
+Content-Type: application/json
+
+{
+  "from": "{{phone}}",
+  "messageId": "msg-0001",
+  "name": "Emily",
+  "type": "text",
+  "text": "1"
+}
+
+### 4. MENU -> opción inválida (permanece en MENU)
+POST {{baseUrl}}/api/webhook/whatsapp
+Content-Type: application/json
+
+{
+  "from": "{{phone}}",
+  "messageId": "msg-0002",
+  "name": "Emily",
+  "type": "text",
+  "text": "9"
+}
+
+### 5. MENU -> 1 (pasa a ESPERANDO_ID)
+POST {{baseUrl}}/api/webhook/whatsapp
+Content-Type: application/json
+
+{
+  "from": "{{phone}}",
+  "messageId": "msg-0003",
+  "name": "Emily",
+  "type": "text",
+  "text": "1"
+}
+
+### 6. Consulta de soporte (estado actual y hora del último mensaje)
+GET {{baseUrl}}/api/conversations/{{phone}}
+
+### 7. ESPERANDO_ID -> no numérico (permanece en ESPERANDO_ID)
+POST {{baseUrl}}/api/webhook/whatsapp
+Content-Type: application/json
+
+{
+  "from": "{{phone}}",
+  "messageId": "msg-0004",
+  "name": "Emily",
+  "type": "text",
+  "text": "abc"
+}
+
+### 8. ESPERANDO_ID -> ID inexistente 404 (permanece en ESPERANDO_ID)
+POST {{baseUrl}}/api/webhook/whatsapp
+Content-Type: application/json
+
+{
+  "from": "{{phone}}",
+  "messageId": "msg-0005",
+  "name": "Emily",
+  "type": "text",
+  "text": "99999"
+}
+
+### 9. ESPERANDO_ID -> ID existente en DummyJSON (muestra productos, total y vuelve a MENU)
+POST {{baseUrl}}/api/webhook/whatsapp
+Content-Type: application/json
+
+{
+  "from": "{{phone}}",
+  "messageId": "msg-0006",
+  "name": "Emily",
+  "type": "text",
+  "text": "1"
+}
+
+### 10. MENU -> 2 Asesor (vuelve a INICIO)
+POST {{baseUrl}}/api/webhook/whatsapp
+Content-Type: application/json
+
+{
+  "from": "{{phone}}",
+  "messageId": "msg-0007",
+  "name": "Emily",
+  "type": "text",
+  "text": "2"
+}
+
+### 11. Consulta de soporte de cliente inexistente (404)
+GET {{baseUrl}}/api/conversations/573009999999

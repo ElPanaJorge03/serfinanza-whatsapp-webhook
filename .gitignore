@@ -1,0 +1,27 @@
+## .NET / Visual Studio / Rider
+bin/
+obj/
+out/
+.vs/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.cache
+*.log
+TestResults/
+coverage/
+*.coverage
+*.coveragexml
+
+## OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+## Environment / Secrets
+.env
+.env.*
+appsettings.Local.json
+secrets.json

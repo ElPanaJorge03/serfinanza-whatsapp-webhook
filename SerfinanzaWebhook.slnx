@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SerfinanzaWebhook.Api/SerfinanzaWebhook.Api.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SerfinanzaWebhook.Tests/SerfinanzaWebhook.Tests.csproj" />
+  </Folder>
+</Solution>
